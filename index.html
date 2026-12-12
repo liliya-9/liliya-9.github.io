@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的小站 · 专注 &amp; 收藏</title>
+<meta name="description" content="一个纯静态的个人小站：番茄钟、待办清单、兴趣收藏墙和一个 2048 小游戏。">
+<meta name="theme-color" content="#0b0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span><span data-c="brand">我的小站</span></a>
+    <nav class="nav">
+      <a href="#me">关于我</a>
+      <a href="#focus">专注区</a>
+      <a href="#wall">收藏墙</a>
+      <a href="game.html">小游戏</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色 / 浅色主题">☀️</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <p class="eyebrow" data-c="hero.eyebrow">个人小站</p>
+    <h1><span data-c="hero.titleA">把专注和喜欢的东西，</span><br><span class="grad" data-c="hero.titleB">都收在同一个页面上。</span></h1>
+    <p class="lead" data-c="hero.lead"></p>
+    <div class="hero-stats">
+      <div class="stat"><strong id="stat-sessions">0</strong><span>今日番茄</span></div>
+      <div class="stat"><strong id="stat-todos">0</strong><span>待办未完成</span></div>
+      <div class="stat"><strong id="stat-items">0</strong><span>收藏条目</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#focus" data-c="hero.primary">开始专注</a>
+      <a class="btn ghost" href="#wall" data-c="hero.secondary">逛逛收藏墙</a>
+    </div>
+  </section>
+
+  <!-- ===== 关于我（文字都在 内容配置.js 里改） ===== -->
+  <section class="block me-section" id="me">
+    <div class="me-card">
+      <div class="me-head">
+        <div class="avatar" id="me-avatar" aria-hidden="true">满</div>
+        <div class="me-title">
+          <h2><span data-c="me.greeting">你好，我是</span> <span class="grad" data-c="me.name">小满</span> 👋</h2>
+          <p class="me-tagline" data-c="me.tagline"></p>
+        </div>
+      </div>
+
+      <div id="me-paragraphs"></div>
+      <ul class="tags" id="me-tags" aria-label="标签"></ul>
+      <div class="me-links" id="me-links"></div>
+      <dl class="facts" id="me-facts"></dl>
+    </div>
+  </section>
+
+  <section class="block" id="focus">
+    <div class="block-head">
+      <h2 data-c="sections.focus.title">专注区</h2>
+      <p data-c="sections.focus.desc"></p>
+    </div>
+
+    <div class="board">
+      <article class="card timer-card">
+        <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="计时模式">
+          <button class="mode-btn is-active" data-mode="focus" type="button" role="tab" aria-selected="true">专注 25 分</button>
+          <button class="mode-btn" data-mode="short" type="button" role="tab" aria-selected="false">短休 5 分</button>
+          <button class="mode-btn" data-mode="long" type="button" role="tab" aria-selected="false">长休 15 分</button>
+        </div>
+
+        <div class="timer-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-progress" id="ring" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-center">
+            <span class="time" id="time">25:00</span>
+            <span class="mode-label" id="mode-label">准备开始</span>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="btn primary" id="start-btn" type="button">开始</button>
+          <button class="btn ghost" id="reset-btn" type="button">重置</button>
+        </div>
+        <p class="hint" id="timer-hint">今天已完成 0 个番茄 · 每 4 个番茄换一次长休息</p>
+      </article>
+
+      <article class="card todo-card">
+        <div class="card-head">
+          <h3>待办清单</h3>
+          <span class="badge" id="todo-left">0 项未完成</span>
+        </div>
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <input id="todo-input" type="text" maxlength="80" placeholder="今天要做什么？按回车添加">
+          <button class="btn primary" type="submit">添加</button>
+        </form>
+        <ul id="todo-list" class="todo-list"></ul>
+        <div class="todo-foot">
+          <button class="link-btn" id="todo-clear" type="button">清除已完成</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="wall">
+    <div class="block-head">
+      <h2 data-c="sections.wall.title">兴趣收藏墙</h2>
+      <p data-c="sections.wall.desc"></p>
+    </div>
+
+    <div class="chips" id="wall-filters" role="group" aria-label="按分类筛选"></div>
+    <div class="wall-grid" id="wall-grid"></div>
+    <p class="empty" id="wall-empty" hidden>这个分类下还没有条目。</p>
+  </section>
+
+  <section class="block" id="game">
+    <div class="block-head">
+      <h2 data-c="sections.game.title">游戏厅</h2>
+      <p data-c="sections.game.desc"></p>
+    </div>
+    <div class="game-cards" id="game-cards"></div>
+  </section>
+
+  <section class="block about" id="about">
+    <h2 data-c="sections.about.title">关于这个小站</h2>
+    <div class="about-grid" id="about-cards"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> · <span data-c="brand">我的小站</span> · <span data-c="footer.left"></span></span>
+    <span class="foot-note" data-c="footer.right"></span>
+  </div>
+</footer>
+
+<script src="内容配置.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
